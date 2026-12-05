@@ -13,8 +13,8 @@
 //! 間隔 0.5（前後の 2 枚を混ぜる）と グラデーション の場合も 1 つずつ測る。
 //! 2 つ目の引数に色空間の番号（v1.3.0。0〜9）を渡すと、グラデーション ON・その色空間で測る（`-- matte 7`）。
 
-use colored_echo_img::store::StateStore;
-use colored_echo_img::trail::ProcessParams;
+use colored_echo_img_h::store::StateStore;
+use colored_echo_img_h::trail::ProcessParams;
 use std::time::Instant;
 
 const W: u32 = 1920;
@@ -143,7 +143,7 @@ fn run(kind: &str, interval: f64, use_grad: bool, space: i32) {
 
 /// 積む（`trail::ingest`）と合成（`trail::render`）を分けて測る（定常の中央値）。
 fn split(kind: &str, use_grad: bool, space: i32) {
-    use colored_echo_img::trail::{ingest, render, TrailState};
+    use colored_echo_img_h::trail::{ingest, render, TrailState};
     let pics: Vec<Vec<u8>> = (0..60).map(|f| picture(kind, f)).collect();
     let mut st = TrailState::new();
     let (mut ti, mut tr) = (Vec::new(), Vec::new());

@@ -1,11 +1,11 @@
-# ColoredEchoImg
+# ColoredEchoImg_H
 
-`色付き残像(画像履歴).anm2` が呼ぶスクリプトモジュール（`.mod2`）。過去のフレームの絵を覚えておき、色付きの残像として今の絵の下に重ねる。
+`色付き残像(画像履歴)_H.anm2` が呼ぶスクリプトモジュール（`.mod2`）。過去のフレームの絵を覚えておき、色付きの残像として今の絵の下に重ねる。
 
 - 種別: スクリプトモジュール（`.mod2`、aviutl2-rs の `module` 機能）
 - SDK: [aviutl2-rs](https://github.com/sevenc-nanashi/aviutl2-rs) 0.47（本体 2.1.10 以上）
-- 配置先: `Script/ColoredEchoImg/colored_echo_img.mod2`（スクリプトは `Script/色付き残像(画像履歴).anm2`）
-- 仕様: `AI/specifications/20260726_ColoredEchoImg_spec.md` ／ 使い方: `AI/公開情報/ColoredEchoImg/色付き残像(画像履歴).md`
+- 配置先: `Script/ColoredEchoImg_H/colored_echo_img_H.mod2`（スクリプトは `Script/色付き残像(画像履歴)_H.anm2`）
+- 仕様: `AI/specifications/20260726_ColoredEchoImg_spec.md` ／ 使い方: `AI/公開情報/ColoredEchoImg_H/色付き残像(画像履歴).md`
 - ライセンス: MIT（`LICENSE`）
 
 ## 構成
@@ -16,8 +16,8 @@
 | `src/store.rs` | オブジェクトごとの履歴をまとめて持つ。合計の上限（2 GiB）と、使われなくなった履歴の破棄 |
 | `src/trail.rs` | 1 オブジェクト分の履歴（`TrailState`）と、履歴から残像を合成する処理。残像ごとの色（`echo_color`） |
 | `src/colorspace.rs` | 色1→色2 の補間の色空間と色相経路（v1.3.0）。共有部品 `Script/EffectUtils_ColorSpace.lua` の式の写し（下の「色空間」） |
-| `aviutl2.toml` | ビルドと同梱物（`colored_echo_img.mod2` と `色付き残像(画像履歴).anm2`） |
-| `assets/色付き残像(画像履歴).anm2` | スクリプトの正本。本番の `Script/` にあるのは配置した写し |
+| `aviutl2.toml` | ビルドと同梱物（`colored_echo_img_H.mod2` と `色付き残像(画像履歴)_H.anm2`） |
+| `assets/色付き残像(画像履歴)_H.anm2` | スクリプトの正本。本番の `Script/` にあるのは配置した写し |
 | `examples/colorspace_dump.rs` | 残像ごとの色と、それを描いた画素を書き出す。`AI/scripts/色付き残像/verify_colorspace_ext.py` が共有部品の Lua の値と突き合わせる |
 | `examples/bench.rs` | モジュールの中の 1 フレームの時間の目安（FHD・既定の設定。本体の getpixeldata / putpixeldata は入らない）と、出力のハッシュ。素材の名前を渡すとその素材だけ測り、積むと合成の内訳も出す（`cargo run --release --example bench -- matte`）。2 つ目に色空間の番号を渡すとグラデーション ON・その色空間で測る（`-- matte 7`）。P コアと E コアのある CPU では時間が 2 倍ほどぶれるので、比べるときは 1 つの論理 CPU に固定して回す |
 
@@ -53,8 +53,8 @@
 ## ビルド
 
 ```powershell
-python AI/tools/au2_build.py ColoredEchoImg               # au2 release → 本番（C:\ProgramData\aviutl2）へ配置
-python AI/tools/au2_build.py ColoredEchoImg --no-deploy   # 配置しない（本番との違いだけ出す）
+python AI/tools/au2_build.py ColoredEchoImg_H               # au2 release → 本番（C:\ProgramData\aviutl2）へ配置
+python AI/tools/au2_build.py ColoredEchoImg_H --no-deploy   # 配置しない（本番との違いだけ出す）
 ```
 
 ビルドと同梱物は `aviutl2.toml`（[aviutl2-cli](https://github.com/sevenc-nanashi/aviutl2-cli)）が正本。このフォルダで `au2 release` だけを実行すると `release/` に au2pkg ができる。
@@ -64,7 +64,7 @@ AviUtl2 が `.mod2` を掴んでいると配置で失敗する。差し替えた
 ## テスト
 
 ```powershell
-cd C:\ProgramData\aviutl2\AI\plugins\ColoredEchoImg
+cd C:\ProgramData\aviutl2\AI\plugins\ColoredEchoImg_H
 cargo test
 cargo run --release --example bench     # 時間の目安（版の間で絵が同じかはハッシュで比べる）
 ```

@@ -31,14 +31,14 @@ impl aviutl2::module::ScriptModule for ColoredEchoImgModule {
         };
         // 初期化にかかった時間をログに 1 行出す（強化デバッグ。仕様 `AI/specifications/20261012_CurveEditor_H_キーフレーム速度_spec.md` の 7.0）
         let new_ms = init_t0.elapsed().as_secs_f64() * 1000.0;
-        aviutl2::lprintln!(info, "ColoredEchoImg: 初期化 {new_ms:.1} ms（new {new_ms:.1} ms）");
+        aviutl2::lprintln!(info, "ColoredEchoImg_H: 初期化 {new_ms:.1} ms（new {new_ms:.1} ms）");
         Ok(this)
     }
 
     fn plugin_info(&self) -> aviutl2::module::ScriptModuleTable {
         aviutl2::module::ScriptModuleTable {
             information: format!(
-                "colored_echo_img.mod2 frame-history colored echo / v{} / HexBrowns",
+                "colored_echo_img_H.mod2 frame-history colored echo / v{} / HexBrowns",
                 env!("CARGO_PKG_VERSION")
             ),
             functions: Self::functions(),

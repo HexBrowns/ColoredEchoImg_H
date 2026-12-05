@@ -25,11 +25,11 @@ impl Janitor {
         let stop = Arc::new((Mutex::new(false), Condvar::new()));
         let flag = Arc::clone(&stop);
         let handle = std::thread::Builder::new()
-            .name("ColoredEchoImg janitor".into())
+            .name("ColoredEchoImg_H janitor".into())
             .spawn(move || run(&flag, &store, CHECK_INTERVAL))
             .ok();
         if handle.is_none() {
-            aviutl2::lprintln!(warn, "ColoredEchoImg: 見回りのスレッドを起こせませんでした（使わなくなった履歴は、別の色付き残像が描かれたときに捨てます）");
+            aviutl2::lprintln!(warn, "ColoredEchoImg_H: 見回りのスレッドを起こせませんでした（使わなくなった履歴は、別の色付き残像が描かれたときに捨てます）");
         }
         Self { stop, handle }
     }
@@ -66,7 +66,7 @@ fn run(stop: &(Mutex<bool>, Condvar), store: &Mutex<StateStore>, interval: Durat
             if n > 0 {
                 aviutl2::lprintln!(
                     info,
-                    "ColoredEchoImg: 使われていない履歴 {n} 個（{:.1} MB）を捨てました",
+                    "ColoredEchoImg_H: 使われていない履歴 {n} 個（{:.1} MB）を捨てました",
                     bytes as f64 / (1024.0 * 1024.0)
                 );
             }

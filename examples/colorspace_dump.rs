@@ -14,8 +14,8 @@
 //!
 //! 値は 17 桁で書く（Lua に同じ値を渡せるように）。
 
-use colored_echo_img::colorspace::Gradient;
-use colored_echo_img::trail::{echo_color, gradient_of, ingest, render, ProcessParams, TrailState};
+use colored_echo_img_h::colorspace::Gradient;
+use colored_echo_img_h::trail::{echo_color, gradient_of, ingest, render, ProcessParams, TrailState};
 
 fn unit(c: u32) -> (f32, f32, f32) {
     let k = |s: u32| ((c >> s) & 255) as f64 / 255.0;

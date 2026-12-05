@@ -1,4 +1,4 @@
---information:色付き残像(画像履歴) v1.11 by HexBrowns
+--information:色付き残像(画像履歴)_H v1.12.0 by HexBrowns
 --label:HexScript
 
 --group:残像
@@ -8,11 +8,12 @@
 --track@blur:ぼかし,0,50,0,1
 
 --group:色
---color@col1:色1,0xff0000
+--color@col1:色1,nil
+-- 色1の未指定は赤（0xff0000）
 --track@al1:不透明度1,0,1,1,0.01
 --check@use_color:色を適用,1
 --check@use_grad:グラデーション,0
---color@col2:色2,0x0000ff
+--color@col2:色2,0xffffff
 --track@al2:不透明度2,0,1,0.2,0.01
 --select@color_space:色空間=0,sRGB=0,リニア=1,Oklab=2,HSV=3,HSL=4,Lab=5,LCh=6,Oklch=7,HWB=9
 --hide@color_space:use_color==0
@@ -75,9 +76,9 @@ if echo_count < 1 then
   return
 end
 
-local mod = obj.module("colored_echo_img")
+local mod = obj.module("colored_echo_img_H")
 if not mod then
-  print("@warn", "colored_echo_img.mod2 が見つかりません（Script/ColoredEchoImg/）")
+  print("@warn", "colored_echo_img_H.mod2 が見つかりません（Script/ColoredEchoImg_H/）")
   obj.draw()
   return
 end
@@ -97,7 +98,7 @@ if last ~= nil and obj.frame < last then
 end
 _COLORED_ECHO_IMG_LAST[buffer_id] = obj.frame
 
-local r1, g1, b1 = color_rgb01(col1)
+local r1, g1, b1 = color_rgb01(col1 or 0xff0000)
 local r2, g2, b2 = color_rgb01(col2)
 local use_color_n = is_color and 1 or 0
 local use_grad_n = is_grad and 1 or 0
@@ -114,7 +115,7 @@ if cs_space ~= 0 then
   -- v1.2.0 までのモジュールは色空間の引数を読まない（sRGB で描く）。version が無ければ古い版として 1 回だけ知らせる
   if mod.version == nil and not _COLORED_ECHO_IMG_OLD_WARNED then
     _COLORED_ECHO_IMG_OLD_WARNED = true
-    print("@warn", "[色付き残像(画像履歴)] colored_echo_img.mod2 が古い版です（色空間には v1.3.0 以上が要ります。sRGB で描きます。Script/ColoredEchoImg/）")
+    print("@warn", "[色付き残像(画像履歴)_H] colored_echo_img_H.mod2 が古い版です（色空間には v1.3.0 以上が要ります。sRGB で描きます。Script/ColoredEchoImg_H/）")
   end
 end
 

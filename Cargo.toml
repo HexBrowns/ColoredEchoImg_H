@@ -1,14 +1,14 @@
 [package]
-name = "colored-echo-img"
-version = "1.3.2"
+name = "colored-echo-img-h"
+version = "1.4.0"
 authors = ["HexBrowns"]
 license = "MIT"
 edition = "2021"
 publish = false
-description = "colored_echo_img.mod2 - frame-history colored echo for AviUtl2"
+description = "colored_echo_img_H.mod2 - frame-history colored echo for AviUtl2"
 
 [lib]
-name = "colored_echo_img"
+name = "colored_echo_img_h"
 crate-type = ["cdylib", "rlib"]  # rlib は tests/ の偽の本体のテストから呼ぶため
 
 [dependencies]
